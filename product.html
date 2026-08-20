@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Md. Inzamamul Haque</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <!-- Breadcrumb -->
+        <nav class="text-sm text-gray-500 mb-8">
+            <a href="index.html" class="hover:text-black">Home</a> <span class="mx-2">/</span> 
+            <a href="shop.html" class="hover:text-black">Electronics</a> <span class="mx-2">/</span>
+            <span class="text-gray-900">Premium Smart Watch</span>
+        </nav>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-10 mb-12">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Product Gallery -->
+                <div class="lg:w-1/2">
+                    <div class="rounded-lg overflow-hidden mb-4 bg-gray-100 flex justify-center items-center h-96">
+                        <img id="main-image" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&w=800&q=80" alt="Premium Smart Watch" class="object-cover w-full h-full">
+                    </div>
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="rounded-md overflow-hidden bg-gray-100 h-20 cursor-pointer border-2 border-black">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&w=200&q=80" class="object-cover w-full h-full" onclick="document.getElementById('main-image').src=this.src; this.parentElement.classList.add('border-black'); this.parentElement.classList.remove('border-transparent');">
+                        </div>
+                        <div class="rounded-md overflow-hidden bg-gray-100 h-20 cursor-pointer border-2 border-transparent hover:border-gray-300">
+                            <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?ixlib=rb-4.0.3&w=200&q=80" class="object-cover w-full h-full" onclick="document.getElementById('main-image').src=this.src;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="lg:w-1/2">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">Premium Smart Watch</h1>
+                    
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="flex items-center text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-sm text-gray-500">(128 Reviews)</span>
+                        <span class="text-green-600 text-sm font-medium bg-green-100 px-2 py-1 rounded">In Stock</span>
+                    </div>
+                    
+                    <div class="mb-6 flex items-end">
+                        <span class="text-3xl font-bold text-gray-900 mr-4">$199.99</span>
+                        <span class="text-xl text-gray-400 line-through mb-1">$249.99</span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Stay connected, motivated, and healthy with the new Premium Smart Watch. Features an always-on retina display, advanced fitness tracking, heart rate monitoring, and water resistance up to 50 meters.
+                    </p>
+
+                    <!-- Variations -->
+                    <div class="mb-6">
+                        <h4 class="font-medium text-gray-900 mb-2">Color: <span class="text-gray-600" id="color-label">Midnight Black</span></h4>
+                        <div class="flex space-x-3">
+                            <button class="w-8 h-8 rounded-full bg-black ring-2 ring-offset-2 ring-black focus:outline-none"></button>
+                            <button class="w-8 h-8 rounded-full bg-gray-300 hover:ring-2 hover:ring-offset-2 hover:ring-gray-300 focus:outline-none"></button>
+                            <button class="w-8 h-8 rounded-full bg-blue-900 hover:ring-2 hover:ring-offset-2 hover:ring-blue-900 focus:outline-none"></button>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h4 class="font-medium text-gray-900 mb-2">Size:</h4>
+                        <div class="flex space-x-3">
+                            <button class="border border-gray-300 rounded px-4 py-2 hover:border-black focus:border-black focus:ring-1 focus:ring-black">40mm</button>
+                            <button class="border border-black bg-black text-white rounded px-4 py-2">44mm</button>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-8">
+                        <div class="flex border border-gray-300 rounded items-center w-32">
+                            <button class="px-4 py-3 text-gray-600 hover:text-black focus:outline-none" onclick="let q = document.getElementById('qty'); if(q.value>1) q.value--;">-</button>
+                            <input type="number" id="qty" value="1" min="1" class="w-full text-center border-none focus:outline-none p-0 font-medium appearance-none">
+                            <button class="px-4 py-3 text-gray-600 hover:text-black focus:outline-none" onclick="let q = document.getElementById('qty'); q.value++;">+</button>
+                        </div>
+                        <button onclick="addToCart({id: 1, name: 'Premium Smart Watch', price: 199.99, image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&w=400&q=80'})" class="flex-grow bg-white text-black border border-black py-3 rounded font-medium hover:bg-gray-50 transition-colors flex justify-center items-center">
+                            <i class="fas fa-shopping-bag mr-2"></i> Add to Cart
+                        </button>
+                        <button class="flex-grow bg-black text-white py-3 rounded font-medium hover:bg-gray-800 transition-colors">Buy Now</button>
+                    </div>
+
+                    <div class="flex items-center space-x-6 text-sm text-gray-600 border-t border-gray-100 pt-6">
+                        <button onclick="addToWishlist({id: 1, name: 'Premium Smart Watch', price: 199.99})" class="hover:text-black flex items-center"><i class="far fa-heart mr-2"></i> Add to Wishlist</button>
+                        <span class="flex items-center"><i class="fas fa-truck mr-2"></i> Free delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs: Description, Specs, Reviews -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-16">
+            <div class="flex border-b border-gray-100 overflow-x-auto">
+                <button class="px-6 py-4 font-medium text-black border-b-2 border-black whitespace-nowrap">Description</button>
+                <button class="px-6 py-4 font-medium text-gray-500 hover:text-black whitespace-nowrap">Specifications</button>
+                <button class="px-6 py-4 font-medium text-gray-500 hover:text-black whitespace-nowrap">Reviews (128)</button>
+            </div>
+            <div class="p-6 md:p-10 text-gray-600 leading-relaxed space-y-4">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Ultimate Fitness Companion</h3>
+                <p>The Premium Smart Watch helps you monitor your health day and night. With advanced sensors, it tracks your heart rate, blood oxygen levels, and sleep patterns. Its lightweight design ensures comfort all day long.</p>
+                <p>Enjoy a beautiful edge-to-edge Retina display that is always on, so you never miss a notification. Pair it with your smartphone to receive calls, messages, and app alerts directly on your wrist.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="src/components.js"></script>
+</body>
+</html>

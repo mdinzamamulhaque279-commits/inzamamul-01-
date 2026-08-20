@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | Md. Inzamamul Haque</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold">My Wishlist</h1>
+            <a href="shop.html" class="text-sm font-medium text-gray-600 hover:text-black border border-gray-300 rounded px-4 py-2 bg-white">Continue Shopping</a>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6" id="wishlist-container">
+            <!-- JS Will Inject Items Here -->
+            <div class="text-center py-10 hidden" id="empty-wishlist-msg">
+                <i class="far fa-heart text-6xl text-gray-200 mb-4"></i>
+                <h2 class="text-xl font-medium text-gray-600 mb-4">Your wishlist is empty</h2>
+                <a href="shop.html" class="bg-black text-white px-6 py-3 rounded font-medium hover:bg-gray-800 transition-colors">Explore Products</a>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="src/components.js"></script>
+    <script>
+        function renderWishlist() {
+            const container = document.getElementById('wishlist-container');
+            const emptyMsg = document.getElementById('empty-wishlist-msg');
+            let currentWishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            if (currentWishlist.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                container.innerHTML = '';
+                container.appendChild(emptyMsg);
+                return;
+            }
+
+            let html = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">';
+
+            currentWishlist.forEach((item, index) => {
+                html += `
+                <div class="bg-white rounded-lg border border-gray-100 overflow-hidden group hover:shadow-md transition-shadow">
+                    <div class="relative h-48 sm:h-64 bg-gray-100 overflow-hidden">
+                        <img src="${item.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80'}" alt="${item.name}" class="object-cover w-full h-full">
+                        <button onclick="removeFromWishlist(${index})" class="absolute top-2 right-2 bg-white p-2 rounded-full shadow text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 flex flex-col h-[140px]">
+                        <h3 class="text-sm font-semibold mb-1 line-clamp-2 flex-grow"><a href="product.html">${item.name}</a></h3>
+                        <div class="font-bold text-gray-900 mb-3">$${item.price.toFixed(2)}</div>
+                        <button onclick="moveToCart(${index})" class="w-full bg-white text-black border border-black py-2 text-sm rounded hover:bg-black hover:text-white transition-colors font-medium mt-auto">Move to Cart</button>
+                    </div>
+                </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        window.removeFromWishlist = function(index) {
+            let currentWishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            currentWishlist.splice(index, 1);
+            localStorage.setItem('wishlist', JSON.stringify(currentWishlist));
+            updateWishlistCount();
+            renderWishlist();
+        };
+
+        window.moveToCart = function(index) {
+            let currentWishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            let item = currentWishlist[index];
+            addToCart(item); // Uses global function from components.js
+            removeFromWishlist(index);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(renderWishlist, 100);
+        });
+    </script>
+</body>
+</html>

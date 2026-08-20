@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Inzamamul Haque | Premium E-Commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-bg { background: linear-gradient(to right, #f8f9fa, #e9ecef); }
+        .product-card:hover .product-actions { opacity: 1; }
+        .smooth-transition { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="hero-bg py-20 lg:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center">
+                    <div class="lg:w-1/2 mb-10 lg:mb-0 pr-0 lg:pr-10">
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-6 leading-tight">
+                            Discover Products <br/><span class="text-indigo-600">You’ll Love</span>
+                        </h1>
+                        <p class="text-lg text-gray-600 mb-8 max-w-xl">
+                            Shop quality products with a simple, secure, and enjoyable online shopping experience.
+                        </p>
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                            <a href="shop.html" class="bg-black text-white px-8 py-4 text-center font-medium rounded shadow-lg hover:bg-gray-800 transition-colors">Shop Now</a>
+                            <a href="shop.html" class="bg-white text-black border border-gray-300 px-8 py-4 text-center font-medium rounded shadow-sm hover:bg-gray-50 transition-colors">Explore Products</a>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hero Banner" class="rounded-xl shadow-2xl object-cover h-[400px] w-full">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Categories -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900">Featured Categories</h2>
+                    <div class="w-24 h-1 bg-black mx-auto mt-4"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Category 1 -->
+                    <div class="group relative overflow-hidden rounded-lg shadow-sm hover:shadow-xl transition-all duration-300">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Clothing" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full">
+                            <h3 class="text-2xl font-bold text-white mb-2">Premium Apparel</h3>
+                            <p class="text-gray-200 mb-4 text-sm">Discover our latest collection of quality clothing.</p>
+                            <a href="shop.html" class="text-white font-medium hover:underline flex items-center">View Products <i class="fas fa-arrow-right ml-2 text-sm"></i></a>
+                        </div>
+                    </div>
+                    <!-- Category 2 -->
+                    <div class="group relative overflow-hidden rounded-lg shadow-sm hover:shadow-xl transition-all duration-300">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Accessories" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full">
+                            <h3 class="text-2xl font-bold text-white mb-2">Modern Accessories</h3>
+                            <p class="text-gray-200 mb-4 text-sm">Complete your look with our modern accessories.</p>
+                            <a href="shop.html" class="text-white font-medium hover:underline flex items-center">View Products <i class="fas fa-arrow-right ml-2 text-sm"></i></a>
+                        </div>
+                    </div>
+                    <!-- Category 3 -->
+                    <div class="group relative overflow-hidden rounded-lg shadow-sm hover:shadow-xl transition-all duration-300">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Electronics" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full">
+                            <h3 class="text-2xl font-bold text-white mb-2">Gadgets</h3>
+                            <p class="text-gray-200 mb-4 text-sm">High-end electronics for your daily needs.</p>
+                            <a href="shop.html" class="text-white font-medium hover:underline flex items-center">View Products <i class="fas fa-arrow-right ml-2 text-sm"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-end mb-10">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">Featured Products</h2>
+                        <div class="w-16 h-1 bg-black mt-4"></div>
+                    </div>
+                    <a href="shop.html" class="text-sm font-medium text-gray-600 hover:text-black hover:underline hidden sm:block">View All Products</a>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-8">
+                    <!-- Product 1 -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group product-card smooth-transition">
+                        <div class="relative h-64 sm:h-72 bg-gray-100 flex justify-center items-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Smart Watch" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-2 right-2 flex flex-col space-y-2 product-actions opacity-0 md:opacity-0 transition-opacity duration-300">
+                                <button onclick="addToWishlist({id: 1, name: 'Premium Smart Watch', price: 199.99})" class="bg-white p-2 rounded-full shadow hover:bg-gray-100 text-gray-700" title="Add to Wishlist">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <a href="product.html" class="bg-white p-2 rounded-full shadow hover:bg-gray-100 text-gray-700 text-center" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </a>
+                            </div>
+                            <span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">-20%</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center space-x-1 text-yellow-400 text-xs mb-2">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-400 ml-1">(4.5)</span>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-semibold text-gray-900 mb-1 line-clamp-1"><a href="product.html">Premium Smart Watch</a></h3>
+                            <p class="text-xs text-gray-500 mb-3 line-clamp-1">Sleek design with health tracking</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-lg font-bold text-gray-900">$199.99</span>
+                                    <span class="text-xs text-gray-400 line-through ml-2">$249.99</span>
+                                </div>
+                            </div>
+                            <button onclick="addToCart({id: 1, name: 'Premium Smart Watch', price: 199.99, image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'})" class="w-full mt-4 bg-black text-white py-2 text-sm rounded hover:bg-gray-800 transition-colors font-medium">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group product-card smooth-transition">
+                        <div class="relative h-64 sm:h-72 bg-gray-100 flex justify-center items-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Running Shoes" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-2 right-2 flex flex-col space-y-2 product-actions opacity-0 transition-opacity duration-300">
+                                <button onclick="addToWishlist({id: 2, name: 'Athletic Running Shoes', price: 129.50})" class="bg-white p-2 rounded-full shadow hover:bg-gray-100 text-gray-700">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <a href="product.html" class="bg-white p-2 rounded-full shadow hover:bg-gray-100 text-gray-700 text-center">
+                                    <i class="far fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center space-x-1 text-yellow-400 text-xs mb-2">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-semibold text-gray-900 mb-1 line-clamp-1"><a href="product.html">Athletic Running Shoes</a></h3>
+                            <p class="text-xs text-gray-500 mb-3 line-clamp-1">Breathable and comfortable</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-lg font-bold text-gray-900">$129.50</span>
+                                </div>
+                            </div>
+                            <button onclick="addToCart({id: 2, name: 'Athletic Running Shoes', price: 129.50, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'})" class="w-full mt-4 bg-black text-white py-2 text-sm rounded hover:bg-gray-800 transition-colors font-medium">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Include more products... for brevity I include two full examples, others follow same structure -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group product-card smooth-transition">
+                        <!-- Product 3 Content -->
+                        <div class="relative h-64 sm:h-72 bg-gray-100 overflow-hidden"><img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Bag" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500"><div class="absolute top-2 right-2 flex flex-col space-y-2 product-actions opacity-0 transition-opacity duration-300"><button onclick="addToWishlist({id: 3, name: 'Leather Backpack', price: 89.00})" class="bg-white p-2 rounded-full shadow text-gray-700"><i class="far fa-heart"></i></button><a href="product.html" class="bg-white p-2 rounded-full shadow text-center text-gray-700"><i class="far fa-eye"></i></a></div></div>
+                        <div class="p-4"><div class="text-yellow-400 text-xs mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h3 class="text-sm sm:text-base font-semibold text-gray-900 mb-1"><a href="product.html">Leather Backpack</a></h3><p class="text-xs text-gray-500 mb-3">Durable & stylish</p><div class="text-lg font-bold text-gray-900">$89.00</div>
+                        <button onclick="addToCart({id: 3, name: 'Leather Backpack', price: 89.00, image: 'https://images.unsplash.com/photo-1584916201218-f4242ceb4809?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'})" class="w-full mt-4 bg-black text-white py-2 text-sm rounded hover:bg-gray-800 transition-colors font-medium">Add to Cart</button></div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group product-card smooth-transition">
+                        <!-- Product 4 Content -->
+                        <div class="relative h-64 sm:h-72 bg-gray-100 overflow-hidden"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Headphones" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500"><div class="absolute top-2 right-2 flex flex-col space-y-2 product-actions opacity-0 transition-opacity duration-300"><button onclick="addToWishlist({id: 4, name: 'Wireless Headphones', price: 299.99})" class="bg-white p-2 rounded-full shadow text-gray-700"><i class="far fa-heart"></i></button><a href="product.html" class="bg-white p-2 rounded-full shadow text-center text-gray-700"><i class="far fa-eye"></i></a></div></div>
+                        <div class="p-4"><div class="text-yellow-400 text-xs mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        <h3 class="text-sm sm:text-base font-semibold text-gray-900 mb-1"><a href="product.html">Wireless Headphones</a></h3><p class="text-xs text-gray-500 mb-3">Noise cancelling</p><div class="text-lg font-bold text-gray-900">$299.99</div>
+                        <button onclick="addToCart({id: 4, name: 'Wireless Headphones', price: 299.99, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'})" class="w-full mt-4 bg-black text-white py-2 text-sm rounded hover:bg-gray-800 transition-colors font-medium">Add to Cart</button></div>
+                    </div>
+                </div>
+                <div class="mt-8 text-center sm:hidden">
+                    <a href="shop.html" class="inline-block border border-black text-black px-6 py-2 text-sm font-medium hover:bg-black hover:text-white transition-colors">View All Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offers -->
+        <section class="py-16 bg-gray-900 text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-indigo-600 rounded-full opacity-20 blur-3xl"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="md:w-1/2 mb-10 md:mb-0">
+                        <span class="bg-red-500 text-white px-3 py-1 text-xs font-bold rounded uppercase tracking-wider mb-4 inline-block">Limited Time Offer</span>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Summer Clearance Sale</h2>
+                        <p class="text-gray-300 text-lg mb-6">Up to <span class="text-yellow-400 font-bold text-2xl">50% OFF</span> on selected premium items.</p>
+                        <div class="flex space-x-4 mb-8">
+                            <div class="text-center bg-gray-800 rounded p-3 min-w-[70px]">
+                                <div class="text-2xl font-bold">12</div>
+                                <div class="text-xs text-gray-400 uppercase">Days</div>
+                            </div>
+                            <div class="text-center bg-gray-800 rounded p-3 min-w-[70px]">
+                                <div class="text-2xl font-bold">05</div>
+                                <div class="text-xs text-gray-400 uppercase">Hrs</div>
+                            </div>
+                            <div class="text-center bg-gray-800 rounded p-3 min-w-[70px]">
+                                <div class="text-2xl font-bold">45</div>
+                                <div class="text-xs text-gray-400 uppercase">Mins</div>
+                            </div>
+                        </div>
+                        <a href="shop.html" class="bg-white text-black px-8 py-3 rounded font-medium hover:bg-gray-100 transition-colors inline-block shadow-lg">Shop The Sale</a>
+                    </div>
+                    <div class="md:w-5/12">
+                        <div class="relative bg-white p-4 rounded-xl transform rotate-3 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sale Product" class="rounded-lg object-cover w-full h-64">
+                            <div class="absolute -top-4 -left-4 bg-yellow-400 text-black font-bold h-16 w-16 rounded-full flex items-center justify-center transform -rotate-12 shadow-lg text-lg">
+                                -30%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- E-Commerce Brand Scaling -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2">
+                        <img src="E-commerce Brand Scaling.png" alt="E-commerce Brand Scaling" class="w-full h-auto rounded-lg shadow-lg object-contain bg-gray-50 p-4 border border-gray-100">
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">E-commerce Brand Scaling</h2>
+                        <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                            Transform your business and reach new heights. Our expert approach helps e-commerce businesses grow their online presence, increase sales, improve customer experience, and rapidly scale their brand in a competitive market.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-gray-700">
+                            <li class="flex items-center"><i class="fas fa-check-circle text-indigo-600 mr-3"></i> Proven growth strategies</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-indigo-600 mr-3"></i> Enhanced customer retention</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-indigo-600 mr-3"></i> Revenue optimization</li>
+                        </ul>
+                        <a href="about.html" class="inline-flex items-center bg-black text-white px-8 py-3 rounded font-medium hover:bg-gray-800 transition-colors">
+                            Learn More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Local Service Ranking -->
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                    <div class="lg:w-1/2">
+                        <img src="local.png" alt="Local Service Ranking" class="w-full h-auto rounded-lg shadow-lg object-contain bg-white p-4 border border-gray-100">
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">Local Service Ranking</h2>
+                        <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                            Dominate your local market. Improve your local online visibility and help your business reach more nearby customers when they are actively searching for your products and services.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-gray-700">
+                            <li class="flex items-center"><i class="fas fa-map-marker-alt text-indigo-600 mr-3"></i> Targeted local visibility</li>
+                            <li class="flex items-center"><i class="fas fa-chart-line text-indigo-600 mr-3"></i> Higher map rankings</li>
+                            <li class="flex items-center"><i class="fas fa-users text-indigo-600 mr-3"></i> Drive foot traffic & calls</li>
+                        </ul>
+                        <a href="about.html" class="inline-flex items-center bg-black text-white px-8 py-3 rounded font-medium hover:bg-gray-800 transition-colors">
+                            Learn More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- B2B Email Campaign -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2">
+                        <img src="b2b.png" alt="B2B Email Campaign" class="w-full h-auto rounded-lg shadow-lg object-contain bg-gray-50 p-4 border border-gray-100">
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">B2B Email Campaign</h2>
+                        <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                            Connect with decision-makers directly. Reach business customers through strategic, highly-targeted email campaigns designed to generate qualified leads and foster long-term B2B partnerships.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-gray-700">
+                            <li class="flex items-center"><i class="fas fa-envelope-open-text text-indigo-600 mr-3"></i> Personalized outreach</li>
+                            <li class="flex items-center"><i class="fas fa-bullseye text-indigo-600 mr-3"></i> High-quality lead generation</li>
+                            <li class="flex items-center"><i class="fas fa-chart-bar text-indigo-600 mr-3"></i> Advanced analytics & tracking</li>
+                        </ul>
+                        <a href="about.html" class="inline-flex items-center bg-black text-white px-8 py-3 rounded font-medium hover:bg-gray-800 transition-colors">
+                            Learn More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="src/components.js"></script>
+</body>
+</html>

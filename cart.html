@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Md. Inzamamul Haque</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        <h1 class="text-3xl font-bold mb-8">Shopping Cart</h1>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Cart Items -->
+            <div class="lg:w-2/3">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6" id="cart-items-container">
+                    <!-- Javascript will render items here -->
+                    <div class="text-center py-10 hidden" id="empty-cart-msg">
+                        <i class="fas fa-shopping-bag text-6xl text-gray-200 mb-4"></i>
+                        <h2 class="text-xl font-medium text-gray-600 mb-4">Your cart is empty</h2>
+                        <a href="shop.html" class="bg-black text-white px-6 py-3 rounded font-medium hover:bg-gray-800 transition-colors">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:w-1/3">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6 sticky top-24">
+                    <h2 class="text-xl font-bold mb-6">Order Summary</h2>
+                    
+                    <div class="space-y-4 mb-6 text-sm">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Subtotal</span>
+                            <span class="font-medium text-gray-900" id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Discount</span>
+                            <span class="font-medium text-green-600">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Delivery Charge</span>
+                            <span class="font-medium text-gray-900">$10.00</span>
+                        </div>
+                        <div class="border-t border-gray-100 pt-4 flex justify-between">
+                            <span class="text-lg font-bold text-gray-900">Total</span>
+                            <span class="text-lg font-bold text-gray-900" id="cart-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <a href="checkout.html" class="w-full block text-center bg-black text-white py-3 rounded font-medium hover:bg-gray-800 transition-colors mb-4">Proceed to Checkout</a>
+                    <a href="shop.html" class="w-full block text-center bg-white text-black border border-gray-300 py-3 rounded font-medium hover:bg-gray-50 transition-colors">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="src/components.js"></script>
+    <script>
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const currentCart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (currentCart.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                let itemsHTML = '';
+                // Clear any existing items in container but keep empty msg
+                container.innerHTML = '';
+                container.appendChild(emptyMsg);
+                document.getElementById('cart-subtotal').textContent = '$0.00';
+                document.getElementById('cart-total').textContent = '$0.00';
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+
+            currentCart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                html += `
+                <div class="flex flex-col sm:flex-row items-center border-b border-gray-100 py-4 last:border-0">
+                    <img src="${item.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80'}" alt="${item.name}" class="w-24 h-24 object-cover rounded mb-4 sm:mb-0 sm:mr-6">
+                    <div class="flex-grow flex flex-col w-full sm:w-auto">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-gray-900"><a href="product.html">${item.name}</a></h3>
+                            <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="text-gray-600 text-sm mb-4">$${item.price.toFixed(2)}</div>
+                        <div class="flex justify-between items-center w-full mt-auto">
+                            <div class="flex border border-gray-300 rounded items-center w-24">
+                                <button class="px-2 py-1 text-gray-600 hover:text-black focus:outline-none" onclick="updateQty(${index}, -1)">-</button>
+                                <input type="text" value="${item.quantity}" readonly class="w-full text-center border-none p-0 text-sm font-medium bg-transparent">
+                                <button class="px-2 py-1 text-gray-600 hover:text-black focus:outline-none" onclick="updateQty(${index}, 1)">+</button>
+                            </div>
+                            <div class="font-bold text-gray-900">$${itemTotal.toFixed(2)}</div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            
+            document.getElementById('cart-subtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('cart-total').textContent = '$' + (subtotal + 10).toFixed(2); // adding $10 delivery
+        }
+
+        window.removeFromCart = function(index) {
+            let currentCart = JSON.parse(localStorage.getItem('cart')) || [];
+            currentCart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(currentCart));
+            updateCartCount();
+            renderCart();
+        };
+
+        window.updateQty = function(index, change) {
+            let currentCart = JSON.parse(localStorage.getItem('cart')) || [];
+            let item = currentCart[index];
+            if(item.quantity + change > 0) {
+                item.quantity += change;
+                localStorage.setItem('cart', JSON.stringify(currentCart));
+                updateCartCount();
+                renderCart();
+            }
+        };
+
+        // Initialize cart render after components are loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(renderCart, 100);
+        });
+    </script>
+</body>
+</html>
